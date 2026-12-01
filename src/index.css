@@ -59,9 +59,11 @@
   --color-text-primary: #0F172A;
   --color-text-muted: #64748B;
   --color-deal-closing: #FBBF24;
+  --color-colakin-blue: #2047AC;
+  --color-colakin-gold: #FBBC12;
 
-  --font-display: "Manrope", system-ui, sans-serif;
-  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-display: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
   --spacing-space-xs: 0.25rem;
@@ -79,11 +81,15 @@
     background-color: var(--color-background);
     color: var(--color-on-surface);
     font-family: var(--font-body);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     overscroll-behavior: none;
   }
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
+    letter-spacing: -0.025em;
   }
 }
 

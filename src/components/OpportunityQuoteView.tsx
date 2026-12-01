@@ -58,7 +58,7 @@ export const OpportunityQuoteView: React.FC<OpportunityQuoteViewProps> = ({
 
   const handleDownloadSummary = () => {
     const lines = [
-      `DeX Sales — Executive Deal Summary`,
+      `Colakin · DeX Sales — Executive Deal Summary`,
       `Opportunity: ${selectedOpportunity.code} (${selectedOpportunity.title})`,
       `Account: ${selectedOpportunity.accountName}`,
       `Stage: ${selectedOpportunity.stage} (${selectedOpportunity.winRate}%)`,

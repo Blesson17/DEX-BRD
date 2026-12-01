@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useSales } from '../context/SalesContext';
 import { calculateQuoteTotals, formatCurrency } from '../utils/formatters';
+import { ColakinLogo } from './ColakinLogo';
 
 export const CreateLeadModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   const { createLead, navigateTo } = useSales();
@@ -597,12 +598,10 @@ export const PdfPreviewModal: React.FC<{
 
         <div className="p-8 overflow-y-auto bg-white text-text-primary">
           <div className="flex justify-between items-start border-b border-surface-border pb-6 mb-6">
-            <div>
-              <div className="font-display text-[24px] font-extrabold text-primary">DeX Sales</div>
-              <div className="text-[12px] text-text-muted">
-                Revenue Intelligence · Enterprise Commercial Desk
-              </div>
-            </div>
+            <ColakinLogo
+              size="lg"
+              subtitle="DeX Sales · Enterprise Commercial Desk"
+            />
             <div className="text-right">
               <div className="text-[11px] uppercase font-bold text-text-muted">
                 {mode === 'quote' ? 'Commercial Quote' : 'Official Tax Invoice'}

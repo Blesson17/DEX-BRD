@@ -2,6 +2,7 @@ import React, { useMemo, useRef, useState, useEffect } from 'react';
 import { useSales } from '../context/SalesContext';
 import { NavRoute } from '../types/crm';
 import { formatCurrency } from '../utils/formatters';
+import { ColakinLogo, DexPlatformBadge } from './ColakinLogo';
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -160,23 +161,13 @@ export const Layout: React.FC<LayoutProps> = ({ children, onOpenHelp }) => {
       >
         <div className="flex flex-col flex-1 min-h-0 overflow-y-auto">
           {/* Brand Header */}
-          <div className="h-16 px-space-lg flex items-center justify-between">
+          <div className="h-16 px-space-lg flex items-center justify-between border-b border-surface-container/60">
             <button
               type="button"
               onClick={() => handleNavClick('dashboard')}
-              className="flex items-center gap-space-sm text-left focus-visible:outline-2 focus-visible:outline-primary rounded-lg"
+              className="flex items-center text-left focus-visible:outline-2 focus-visible:outline-primary rounded-lg"
             >
-              <div className="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary font-display text-[20px] font-bold">
-                D
-              </div>
-              <div className="flex flex-col">
-                <span className="font-display text-[18px] leading-[22px] font-bold tracking-tight text-on-surface">
-                  DeX Sales
-                </span>
-                <span className="text-[11px] text-text-muted leading-none font-medium">
-                  Revenue Intelligence
-                </span>
-              </div>
+              <ColakinLogo size="md" subtitle="DeX Sales · Revenue Intel" />
             </button>
             <button
               type="button"
@@ -262,14 +253,23 @@ export const Layout: React.FC<LayoutProps> = ({ children, onOpenHelp }) => {
       <div className="lg:pl-64 flex flex-col min-h-screen">
         {/* Top Sticky Header */}
         <header className="sticky top-0 h-16 bg-surface/90 backdrop-blur-xl z-30 flex items-center justify-between px-4 lg:px-space-lg shadow-[0_1px_8px_rgba(0,0,0,0.04)] no-print shrink-0">
-          <div className="flex items-center gap-space-md flex-1 max-w-lg">
+          <div className="flex items-center gap-space-sm lg:gap-space-md flex-1 max-w-xl min-w-0">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="lg:hidden w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container"
+              className="lg:hidden w-9 h-9 rounded-lg flex items-center justify-center text-on-surface-variant hover:bg-surface-container shrink-0"
               aria-label="Open menu"
             >
               <span className="material-symbols-outlined text-[22px]">menu</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleNavClick('dashboard')}
+              className="lg:hidden flex items-center shrink-0 pr-1"
+              aria-label="Colakin DeX Home"
+            >
+              <ColakinLogo size="sm" />
             </button>
 
             {/* Live Global Search */}
@@ -345,6 +345,8 @@ export const Layout: React.FC<LayoutProps> = ({ children, onOpenHelp }) => {
 
           {/* Right Header Controls */}
           <div className="flex items-center gap-space-sm lg:gap-space-md shrink-0">
+            <DexPlatformBadge className="hidden md:inline-flex" />
+
             {/* Notifications */}
             <div ref={notifRef} className="relative">
               <button
