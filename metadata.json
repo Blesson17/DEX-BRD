@@ -1,0 +1,6 @@
+{
+  "name": "DeX Sales — Revenue Intelligence",
+  "description": "Enterprise B2B sales pipeline, lead qualification workflow, quote-to-order workspace, and immutable payment audit ledger.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
